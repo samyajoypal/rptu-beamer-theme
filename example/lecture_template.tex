@@ -1,0 +1,60 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{../theme/beamerthemerptu}
+
+\title[Finite Mixtures]{Finite Mixture Models}
+\subtitle{Lecture 1: Introduction}
+\author[Samyajoy Pal]{Samyajoy Pal}
+\institute[RPTU]{Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Motivation}
+
+\begin{frame}{Why mixture models?}
+Mixture models are useful when a population is heterogeneous and one single distribution is not flexible enough.
+
+\begin{block}{Definition}
+A finite mixture model has density
+\[
+f(x)=\sum_{k=1}^{K}\pi_k f_k(x),
+\qquad
+\pi_k > 0,
+\qquad
+\sum_{k=1}^{K}\pi_k = 1.
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Simple example}
+\begin{exampleblock}{Example}
+Suppose a dataset comes from two latent subpopulations. Then a two-component Gaussian mixture may be more appropriate than a single Gaussian model.
+\end{exampleblock}
+
+\begin{alertblock}{Important}
+Interpretability depends on identifiability and model assumptions.
+\end{alertblock}
+\end{frame}
+
+\section{The EM Algorithm}
+
+\begin{frame}{Basic idea}
+\begin{block}{E-step}
+Compute posterior component memberships using the current parameter estimates.
+\end{block}
+
+\begin{block}{M-step}
+Update parameters by maximizing the expected complete-data log-likelihood.
+\end{block}
+\end{frame}
+
+\end{document}

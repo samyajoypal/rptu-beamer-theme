@@ -1,0 +1,47 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemerptu}[2026/03/09 RPTU color theme]
+
+\RequirePackage{xcolor}
+
+% RPTU corporate colors
+\definecolor{rptudark}{HTML}{042C58}
+\definecolor{rptulight}{HTML}{6AB2E7}
+
+% Optional very light accent background
+\definecolor{rptulightbg}{RGB}{241,248,253}
+
+% General text
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=rptudark}
+
+% Title and frame titles
+\setbeamercolor{title}{fg=white,bg=rptudark}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{frametitle}{fg=rptudark,bg=white}
+\setbeamercolor{framesubtitle}{fg=rptulight}
+
+% Section page
+\setbeamercolor{section title}{fg=white,bg=rptudark}
+
+% Footer
+\setbeamercolor{author in head/foot}{fg=white,bg=rptudark}
+\setbeamercolor{title in head/foot}{fg=white,bg=rptudark}
+\setbeamercolor{date in head/foot}{fg=white,bg=rptudark}
+
+% Blocks
+\setbeamercolor{block title}{fg=white,bg=rptudark}
+\setbeamercolor{block body}{fg=black,bg=rptulightbg}
+
+\setbeamercolor{block title example}{fg=white,bg=rptulight}
+\setbeamercolor{block body example}{fg=black,bg=rptulightbg}
+
+\setbeamercolor{block title alerted}{fg=white,bg=rptudark}
+\setbeamercolor{block body alerted}{fg=black,bg=red!4!white}
+
+% TOC
+\setbeamercolor{section in toc}{fg=rptudark}
+\setbeamercolor{subsection in toc}{fg=black}
+
+% Buttons and links
+\setbeamercolor{button}{fg=white,bg=rptudark}
+\setbeamercolor{hyperlink}{fg=rptudark}

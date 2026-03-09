@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemerptu}[2026/03/09 RPTU outer theme]
+
+\RequirePackage{tikz}
+
+% Faded logo on all slides except title slide
+\addtobeamertemplate{background}{
+  \ifnum\value{framenumber}>1
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south east,opacity=0.06]
+      at ([xshift=-0.25cm,yshift=0.25cm]current page.south east)
+      {\includegraphics[width=3.0cm]{../theme/rptu_logo.png}};
+    \end{tikzpicture}
+  \fi
+}{}
+
+% Simple footer
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.3cm]{author in head/foot}
+      \usebeamerfont{author in head/foot}\insertshorttitle
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.6ex,dp=1.2ex,rightskip=0.3cm plus1fil]{date in head/foot}
+      \usebeamerfont{date in head/foot}\hfill\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+
+\setbeamertemplate{headline}{}

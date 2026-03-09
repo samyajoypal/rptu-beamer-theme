@@ -1,0 +1,70 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemerptu}[2026/03/09 RPTU inner theme]
+
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+% Rounded blocks, no heavy shadow
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Slightly roomier title page
+\setbeamertemplate{title page}{
+  \begin{tikzpicture}[remember picture,overlay]
+    % Dark blue top band
+    \fill[rptudark] (current page.north west)
+      rectangle ([yshift=-3.2cm]current page.north east);
+
+    % Light blue accent line
+    \fill[rptulight] ([yshift=-3.2cm]current page.north west)
+      rectangle ([yshift=-3.35cm]current page.north east);
+
+    % Logo on title slide
+    \node[anchor=north east] at ([xshift=-0.8cm,yshift=-0.6cm]current page.north east)
+      {\includegraphics[width=4.0cm]{../theme/rptu_logo.png}};
+  \end{tikzpicture}
+
+  \vspace*{0.8cm}
+
+  \begin{flushleft}
+    {\usebeamerfont{title}\color{white}\bfseries\inserttitle\par}
+    \vspace{0.2cm}
+    {\usebeamerfont{subtitle}\color{white}\insertsubtitle\par}
+  \end{flushleft}
+
+  \vspace{2.6cm}
+
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    \vspace{0.2cm}
+    {\usebeamerfont{institute}\insertinstitute\par}
+    \vspace{0.2cm}
+    {\usebeamerfont{date}\insertdate\par}
+  \end{flushleft}
+
+  \vfill
+}
+
+% Section page
+\setbeamertemplate{section page}{
+  \begin{center}
+    \vspace*{1.8cm}
+    \begin{beamercolorbox}[wd=0.82\paperwidth,sep=14pt,center,rounded=true]{section title}
+      {\usebeamerfont{section title}\LARGE\bfseries\insertsection\par}
+    \end{beamercolorbox}
+    \vspace{0.5cm}
+    {\color{rptulight}\rule{0.28\paperwidth}{1.2pt}}
+  \end{center}
+}
+
+% Frame title
+\setbeamertemplate{frametitle}{
+  \vspace*{0.15cm}
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.35cm,rightskip=0.35cm,sep=0.2cm]{frametitle}
+    {\usebeamerfont{frametitle}\bfseries\insertframetitle\par}
+    \ifx\insertframesubtitle\@empty
+    \else
+      {\usebeamerfont{framesubtitle}\insertframesubtitle\par}
+    \fi
+  \end{beamercolorbox}
+  {\color{rptulight}\rule{\paperwidth}{0.5pt}}
+}
